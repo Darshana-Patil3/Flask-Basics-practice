@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Grades</title>
+    <style>
+        table {
+            border-collapse :collapse;
+            width:50%;
+        }
+        th, td {
+            border: 1px solid black;
+            padding : 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+      
+<div class="container">
+        <nav>
+            <a href="/">Home</a>
+            <a href="/profile">Profile</a>
+            <a href="/skills">Skills</a>
+            <a href="/projects">Projects</a>
+            <a href="/grades">grades</a>
+        </nav>
+
+        <h2>Student grades </h2>
+     
+<table>
+    <tr>
+        <th> Subject</th>
+        <th>Marks</th>
+    </tr>
+        
+    {% for Subject,Marks in Grades.items() %}
+
+    <tr>
+        <td>{{ Subject }} </td>
+        <td>{{ Marks }} </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>   

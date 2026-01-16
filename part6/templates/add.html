@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>➕ Add New Task</h2>
+
+<form method="POST">
+    <label>📝 Task Title:</label>
+    <input type="text" name="title" placeholder="Enter your task title here..." required>
+
+    <label>📊 Status:</label>
+    <select name="status">
+        <option>Pending</option>
+        <option>In Progress</option>
+        <option>Completed</option>
+    </select>
+
+    <label>⚡ Priority:</label>
+    <select name="priority">
+        <option>High</option>
+        <option>Medium</option>
+        <option>Low</option>
+    </select>
+
+    <label>📅 Due Date:</label>
+    <input type="date" name="due_date" required>
+
+    <button type="submit">✨ Add Task</button>
+</form>
+
+<p style="text-align: center; margin-top: 20px; color: #764ba2;">
+    <a href="/" style="color: #667eea; text-decoration: none; font-weight: bold;">← Back to Tasks</a>
+</p>
+{% endblock %}

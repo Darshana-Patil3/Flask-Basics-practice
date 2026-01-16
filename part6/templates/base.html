@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My To-Do App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<h1>✅ My Personal To-Do App</h1>
+
+<nav>
+    <a href="/">🏠 Home</a>
+    <a href="/add">➕ Add Task</a>
+    <a href="/about">ℹ️ About</a>
+</nav>
+
+<main>
+{% block content %}
+{% endblock %}
+</main>
+
+</body>
+</html>

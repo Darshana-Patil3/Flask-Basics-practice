@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>🎯 Tasks by Priority: {{ priority }}</h2>
+
+<!-- Statistics for Filtered Tasks -->
+<div class="dashboard">
+    <div class="stat-card">
+        <h3>📊 Total</h3>
+        <p class="stat-number">{{ stats.total }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>✅ Completed</h3>
+        <p class="stat-number completed">{{ stats.completed }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>⏳ In Progress</h3>
+        <p class="stat-number progress">{{ stats.in_progress }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>⏸️ Pending</h3>
+        <p class="stat-number pending">{{ stats.pending }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>📈 Completion</h3>
+        <p class="stat-number">{{ stats.completion_rate }}%</p>
+    </div>
+</div>
+
+<!-- Priority Filter Buttons -->
+<div class="priority-filters">
+    <p><strong>Other Priorities:</strong></p>
+    {% if priority != 'High' %}<a href="/priority/high" class="filter-btn high">🔴 High</a>{% endif %}
+    {% if priority != 'Medium' %}<a href="/priority/medium" class="filter-btn medium">🟡 Medium</a>{% endif %}
+    {% if priority != 'Low' %}<a href="/priority/low" class="filter-btn low">🟢 Low</a>{% endif %}
+    <a href="/" class="filter-btn all">📋 All Tasks</a>
+</div>
+
+{% if tasks %}
+    <h3 style="margin-top: 20px;">Tasks with {{ priority }} Priority:</h3>
+    <ul>
+        {% for task in tasks %}
+            <li>
+                <strong>{{ task.title }}</strong><br>
+                <small>Status: {{ task.status }} | Due: {{ task.due_date }}</small>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p style="text-align: center; color: #764ba2; font-size: 1.2em;">No {{ priority }} priority tasks found.</p>
+{% endif %}
+
+<p style="text-align: center; margin-top: 20px;">
+    <a href="/" style="color: #667eea; text-decoration: none; font-weight: bold;">← Back to All Tasks</a>
+</p>
+{% endblock %}
